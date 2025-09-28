@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+
+  th:replace="~{base::layout(~{::section})}">
+  
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+		<section>
+				<div class="container">
+				<div class="row">
+				
+				<div class="col-md-6 offset-md-3" > 
+				
+				<div class="my-card mt-2">
+				
+						<!-- 	show error -->
+			
+				<!-- <div  th:if="${session.message}"  th:classappend="${session.message.type}"
+				 class="alert " role="alert">
+				 
+  					 <p th:text="${session.message.content}"></p>
+  					 
+  				<th:block th:text="${#session.removeAttribute('message')}"></th:block>
+					</div>    -->
+
+					<div th:if="${message}" th:classappend="${message.type}" class="alert" role="alert">
+   				 <p th:text="${message.content}"></p>
+					</div>
+					
+					
+					
+				 
+			<div class="container text-center">
+				<img style="width:70px;" src="" alt=""  th:src="@{/img/membership.png}"/>
+			
+			</div>
+			
+				
+				<h2 class="text-center">Register Here </h2>
+				
+				<form novalidate="novalidate" action="" th:action="@{do_register}" method="post" th:object="${user}">
+				
+				<!-- name field -->
+				<div class="mb-3">
+				    <label for="name_field" class="form-label">Your Name</label>
+				    
+				    <input type="text"
+				    name="name"
+				    th:classappend="${#fields.hasErrors('name') ? 'is-invalid' : ''}"
+				     class="form-control" 
+				    id="name_field"
+				    placeholder="Enter Here"
+				    required
+				     th:field="*{name}"
+				    aria-describedby="emailHelp">
+				 
+				<!--  server side validation  -->
+				    <div class="invalid-feedback"
+        			 th:if="${#fields.hasErrors('name')}"
+         			th:each="err : ${#fields.errors('name')}"
+        			 th:text="${err}">
+    				</div>
+				  
+				   </div>
+				  
+				  <!-- email field -->
+				<div class="mb-3">
+				    <label for="email_field" class="form-label">Your Email</label>
+				    
+				    <input type="email"
+				    name="email"
+				    
+				  th:classappend="${#fields.hasErrors('email') ? 'is-invalid' : ''}"
+				    
+				     class="form-control" 
+				    id="email_field"
+				    placeholder="Enter here"
+				    required
+				     th:value="${user.email}"
+				    aria-describedby="emailHelp">
+				    <!--  server side validation  -->
+				       <div class="invalid-feedback"
+        			 th:if="${#fields.hasErrors('email')}"
+        	 				th:each="err : ${#fields.errors('email')}"
+        				 th:text="${err}">
+    					</div>
+				 
+				  </div>
+				  
+				   
+				  <!-- password field -->
+				<div class="mb-3">
+				    <label for="password_field" class="form-label">Your Password</label>
+				    
+				    <input type="password" 
+				    name="password"
+				    class="form-control" 
+				    
+				      th:classappend="${#fields.hasErrors('password') ? 'is-invalid' : ''}"
+				    
+				    id="password_field"
+				    placeholder="Enter here"
+				    required
+				   
+				    aria-describedby="emailHelp">
+				    <!--  server side validation  -->
+				  <div class="invalid-feedback"
+			         th:if="${#fields.hasErrors('password')}"
+			         th:each="err : ${#fields.errors('password')}"
+			         th:text="${err}">
+			    </div>
+				  </div>
+				  
+				 <!--  about field -->
+				 <div class="form-group">
+				 
+				 <textarea 
+				 name="about"
+				  th:value="${user.about}" th:text="${user.about}" placeholder="Enter something yourself !!"  rows="4" class="form-control"></textarea>
+				 
+				 </div>
+				 
+				 <!-- terms & condition agreement -->
+				 
+				 <div class="form-group form-check mt-1">
+				 
+				 <input type="checkbox" 
+				 name="agreement"
+				 class="form-check-input"
+				 id="agreement"
+				 />
+				 <label for="agreement">Accept Terms & Condition </label>
+				 
+				 </div>
+				 
+				 
+				 <div class="container text-center mt-2">
+				 
+				 <button type="submit" class="btn bg-primary text-white">
+				 Submit
+				 </button>
+				 
+				 <button type="reset" class="btn btn-warning ">
+				 Reset
+				 </button>
+				 
+				 </div>
+				
+				</form>
+				
+				
+				</div>
+				
+				
+				</div>
+				
+				</div>
+				
+				</div>
+
+		</section>
+</body>
+</html>
