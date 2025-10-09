@@ -12,52 +12,47 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import com.example.demo.SmartContactManagerApplication;
 import com.example.demo.dao.UserRepository;
 import com.example.demo.entities.User;
 import com.example.demo.helper.Message;
 
-import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
-
 
 @Controller
 public class HomeController {
 
 	@Autowired
 	private BCryptPasswordEncoder passwordEncoder;
-	
+
 	@Autowired
 	private UserRepository userRepository;
-	
-   
+
 	@RequestMapping("/")
 	public String home(Model model) {
-		
+
 		model.addAttribute("title", "Home - Smart Contact Manager");
-		
+
 		return "home";
 	}
-	
-	
+
 	@RequestMapping("/about")
 	public String about(Model model) {
-		
+
 		model.addAttribute("title", "About - Smart Contact Manager");
-		
+
 		return "about";
 	}
-	
+
 	@RequestMapping("/signup")
 	public String signup(Model model) {
-		
+
 		model.addAttribute("title", "Register - Smart Contact Manager");
 		model.addAttribute("user", new User());
-		
+
 		return "signup";
 	}
-	
-//	handler for registering user
+
+	// handler for registering user
 	/*
 	 * @RequestMapping(value = "do_register", method= RequestMethod.POST) public
 	 * String registerUser(@ModelAttribute("user") User user, @RequestParam(value =
@@ -97,62 +92,59 @@ public class HomeController {
 	 * 
 	 * }
 	 */
-	
-	
-	@RequestMapping(value = "do_register", method= RequestMethod.POST)
-	public String registerUser(@Valid
-	        @ModelAttribute("user") User user,BindingResult result1,
-	        @RequestParam(value = "agreement", defaultValue = "false") boolean agreement,
-	        Model model, 
-	        RedirectAttributes redirectAttributes) {
 
-	    try {
-	        if (!agreement) {
-	            throw new Exception("You have not agreed to terms and conditions");
-	        }
+	@RequestMapping(value = "do_register", method = RequestMethod.POST)
+	public String registerUser(@Valid @ModelAttribute("user") User user, BindingResult result1,
+			@RequestParam(value = "agreement", defaultValue = "false") boolean agreement,
+			Model model,
+			RedirectAttributes redirectAttributes) {
 
-	        if(result1.hasErrors()) {
-	        	System.out.println("ERROR"+result1.toString());
-	        	model.addAttribute("user",user);
-	        	return "signup";
-	        }
-	        
-	        user.setRole("ROLE_USER");
-	        user.setEnabled(true);
-	        user.setImageUrl("default.png");
+		try {
+			if (!agreement) {
+				throw new Exception("You have not agreed to terms and conditions");
+			}
 
-	        user.setPassword(passwordEncoder.encode(user.getPassword()));
-	        
-	    	System.out.println("Agreement"+agreement);
-	        
-	        User result = this.userRepository.save(user);
+			if (result1.hasErrors()) {
+				System.out.println("ERROR" + result1.toString());
+				model.addAttribute("user", user);
+				return "signup";
+			}
 
-	        model.addAttribute("user", new User());
+			user.setRole("ROLE_USER");
+			user.setEnabled(true);
+			user.setImageUrl("default.png");
 
-	        // ✅ success message
-	        redirectAttributes.addFlashAttribute("message",
-	                new Message("Successfully Registered !!", "alert-success"));
+			user.setPassword(passwordEncoder.encode(user.getPassword()));
 
-	        return "redirect:/signup"; // ✅ redirect after POST
+			System.out.println("Agreement" + agreement);
 
-	    } catch (Exception e) {
-	        e.printStackTrace();
-	        model.addAttribute("user", user);
+			User result = this.userRepository.save(user);
 
-	        // ✅ error message
-	        redirectAttributes.addFlashAttribute("message",
-	                new Message("Something Went Wrong !! " + e.getMessage(), "alert-danger"));
+			model.addAttribute("user", new User());
 
-	        return "redirect:/signup";
-	    }
+			// ✅ success message
+			redirectAttributes.addFlashAttribute("message",
+					new Message("Successfully Registered !!", "alert-success"));
+
+			return "redirect:/signup"; // ✅ redirect after POST
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			model.addAttribute("user", user);
+
+			// ✅ error message
+			redirectAttributes.addFlashAttribute("message",
+					new Message("Something Went Wrong !! " + e.getMessage(), "alert-danger"));
+
+			return "redirect:/signup";
+		}
 	}
 
 	@GetMapping("/signin")
 	public String customLogin(Model model) {
-		
-	model.addAttribute("title","Login page");	
+
+		model.addAttribute("title", "Login page");
 		return "login";
 	}
-	
-	
+
 }
