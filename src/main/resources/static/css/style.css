@@ -80,6 +80,14 @@ body{
 	font-size: 36px;
 	cursor: pointer;
 }
+.my_profile_picture {
+  width: 40px;              /* Slightly larger for visibility */
+  height: 40px;
+  border-radius: 50%;       /* Makes it a perfect circle */
+  object-fit: cover;        /* Keeps aspect ratio, fills the circle */
+  object-position: center;  /* Centers the image inside */
+  border: 2px solid #fff;   /* Optional: adds a clean white border */
+}
 
 
 

@@ -16,6 +16,15 @@
 					<div class="card-body">
 					<h1 class="text-center"> Your Contact</h1>
 					
+	<!-- 				  Flash message
+    <div th:if="${message}" 
+         th:class="'alert alert-' + ${message.type} + ' alert-dismissible fade show'" 
+         role="alert">
+        <span th:text="${message.content}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div> -->
+					
+					
 					<table class="table">
   <thead>
     <tr>
@@ -29,12 +38,27 @@
   <tbody>
     <tr th:each="c: ${contacts}">
       <th scope="row" th:text="${'SCMUSER'+c.cId}">1</th>
-      <td th:text="${c.name}">Mark</td>
-      <td th:text="${c.email}">Otto</td>
+      <td >
+      <img class="my_profile_picture" src="" th:src="@{'/img/'+ ${c.image}}" alt="profile photo" />
+      <span th:text="${c.name}"></span>
+      </td>
+      
+      <td >
+      <a href="" th:href="@{'/user/' +${c.cId}+ '/contact'}">
+      <span th:text="${c.email}"></span>
+      </a>
+      </td>
+      
       <td th:text="${c.phone}">@mdo</td>
       <td>
-       		<button class="btn btn-danger btn-sm">Delete</button>
-       		<button class="btn btn-primary btn-sm">Update</button>
+       		<a href="#" th:onclick="|deleteContact(${c.cId})|"  class="btn btn-danger btn-sm">Delete</a>
+       		
+       		<form method="post" th:action="@{'/user/update-contact/' +${c.cId}}" class="mt-2">
+       		
+       		<button type="submit" class="btn btn-primary btn-sm">Update</button>
+       		
+       		</form>
+       		
       </td>
     </tr>
     
